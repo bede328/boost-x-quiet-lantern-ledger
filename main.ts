@@ -43,6 +43,7 @@ for (const entry of posts) {
   const match = POST_URL.exec(entry.trim());
   if (!match) fail(`not an X post URL: ${entry}`);
   const [, account, id] = match;
+  if (/^0+$/.test(id) || (id.length > 1 && id.startsWith('0'))) fail(`post id is not a real status id: ${id}`);
   if (handle === null) handle = account.toLowerCase();
   if (account.toLowerCase() !== handle) fail(`posts span more than one account (${handle} and ${account})`);
   if (seenIds.has(id)) fail(`duplicate post id ${id}`);
